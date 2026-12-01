@@ -1,173 +1,409 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>15-Min Samosa Express</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8f1718">
+  <meta name="description" content="15 Min Samosa - Fresh campus food, quick pickup, and delicious meals.">
+  <title>15 Min Samosa | Campus Food, Made Fresh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header>
-    <div class="logo">15<span>m</span> SAMOSA</div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#menu">Menu</a>
-        <a href="#how">How It Works</a>
-        <a href="#track">Track Order</a>
-    </nav>
-
-    <button class="cart-btn" onclick="showCart()">
-        Cart (<span id="cart-count">0</span>)
-    </button>
-</header>
-
-<section class="hero" id="home">
-    <div class="hero-content">
-        <p class="tagline">YOUR BREAK. YOUR BITE. YOUR TIME.</p>
-
-        <h1>Big Cravings.<br><span>Small Breaks.</span></h1>
-
-        <p>
-            Skip the long queues. Order your favourite snacks
-            online and collect them during your campus break.
-        </p>
-
-        <a href="#menu" class="main-btn">Order Now →</a>
+  <div id="loader" class="loader">
+    <div class="loader-content">
+      <div class="loader-samosa">🥟</div>
+      <h2>15 Min Samosa</h2>
+      <p>Freshness is on the way...</p>
+      <div class="loader-line"><span></span></div>
     </div>
+  </div>
 
-    <div class="hero-image">
-        <div class="food-circle">🥟</div>
-        <div class="floating-text">Fresh & Hot!</div>
-    </div>
-</section>
+  <div class="page-progress" id="progress"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
 
-<section class="features">
-    <div>
-        <h3>⚡ Quick Ordering</h3>
-        <p>Place your order in a few clicks.</p>
-    </div>
+  <div class="announcement">
+    <span class="announcement-dot"></span>
+    Freshly prepared campus favourites
+    <span class="announcement-divider">✦</span>
+    Quick pickup. Happy bites.
+  </div>
 
-    <div>
-        <h3>🎟️ Pickup Token</h3>
-        <p>Get a unique order token.</p>
-    </div>
+  <header class="header" id="top">
+    <div class="nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-icon">🥟</span>
+        <span class="brand-copy">
+          <strong>15 MIN <em>SAMOSA</em></strong>
+          <small>THE CAMPUS FOOD CLUB</small>
+        </span>
+      </a>
 
-    <div>
-        <h3>📍 Easy Collection</h3>
-        <p>Collect from the selected outlet.</p>
-    </div>
-</section>
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle navigation">☰</button>
 
-<section class="menu-section" id="menu">
-    <p class="tagline">OUR MENU</p>
-    <h2>Pick Your <span>Favourite Bite.</span></h2>
+      <nav class="navigation" id="navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#menu" class="nav-link">Our Menu</a>
+        <a href="#story" class="nav-link">Our Story</a>
+        <a href="#how" class="nav-link">How It Works</a>
+        <a href="#track" class="nav-link">Track Order</a>
+      </nav>
 
-    <div class="menu-grid">
-
-        <div class="food-card">
-            <div class="food-image">🥟</div>
-            <h3>Classic Aloo Samosa</h3>
-            <p>Crispy pastry with spicy potato filling.</p>
-            <div class="food-bottom">
-                <strong>₹20</strong>
-                <button onclick="addToCart('Classic Aloo Samosa',20)">+</button>
-            </div>
-        </div>
-
-        <div class="food-card">
-            <div class="food-image">🧀</div>
-            <h3>Paneer Samosa</h3>
-            <p>Delicious samosa with paneer filling.</p>
-            <div class="food-bottom">
-                <strong>₹30</strong>
-                <button onclick="addToCart('Paneer Samosa',30)">+</button>
-            </div>
-        </div>
-
-        <div class="food-card">
-            <div class="food-image">☕</div>
-            <h3>Samosa + Chai</h3>
-            <p>A perfect combination for your break.</p>
-            <div class="food-bottom">
-                <strong>₹35</strong>
-                <button onclick="addToCart('Samosa + Chai',35)">+</button>
-            </div>
-        </div>
-
-        <div class="food-card">
-            <div class="food-image">🥤</div>
-            <h3>Cold Drink</h3>
-            <p>A refreshing drink with your snack.</p>
-            <div class="food-bottom">
-                <strong>₹25</strong>
-                <button onclick="addToCart('Cold Drink',25)">+</button>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<section class="how-section" id="how">
-    <p class="tagline">SIMPLE PROCESS</p>
-    <h2>How It <span>Works</span></h2>
-
-    <div class="steps">
-        <div>
-            <h1>01</h1>
-            <h3>Choose Your Food</h3>
-            <p>Select your favourite snacks from the menu.</p>
-        </div>
-
-        <div>
-            <h1>02</h1>
-            <h3>Place Your Order</h3>
-            <p>Enter your details and select a pickup slot.</p>
-        </div>
-
-        <div>
-            <h1>03</h1>
-            <h3>Collect Your Order</h3>
-            <p>Use your token to collect your food.</p>
-        </div>
-    </div>
-</section>
-
-<section class="track-section" id="track">
-    <h2>Track Your <span>Order</span></h2>
-    <p>Enter your pickup token to check your order.</p>
-
-    <div class="track-box">
-        <input type="text" id="token-input" placeholder="Enter your token">
-        <button onclick="trackOrder()">Track Order</button>
-    </div>
-
-    <p id="track-result"></p>
-</section>
-
-<footer>
-    <h2>15-Min Samosa Express</h2>
-    <p>Designed for students. Built for shorter breaks.</p>
-    <p>© 2026 Student Project | INT335</p>
-</footer>
-
-<div class="cart-popup" id="cart-popup">
-    <div class="cart-content">
-        <button class="close-btn" onclick="closeCart()">×</button>
-        <h2>Your Cart</h2>
-
-        <div id="cart-items"></div>
-
-        <h3>Total: ₹<span id="total">0</span></h3>
-
-        <button class="checkout-btn" onclick="checkout()">
-            Proceed to Checkout
+      <div class="nav-actions">
+        <button class="icon-btn theme-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+        <button class="cart-open" id="cartOpen">
+          <span>🛍</span>
+          <span class="cart-label">My Bag</span>
+          <b id="cartCount">0</b>
         </button>
+      </div>
     </div>
-</div>
+  </header>
 
-<script src="script.js"></script>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-orb orb-one"></div>
+      <div class="hero-orb orb-two"></div>
+      <div class="hero-pattern"></div>
 
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> MADE FOR CAMPUS CRAVINGS</div>
+          <h1>Good food.<br><span>Great mood.</span></h1>
+          <p class="hero-description">
+            From crispy samosas to comforting thalis, your campus favourites
+            are just a few clicks away.
+          </p>
+          <div class="hero-buttons">
+            <a href="#menu" class="btn btn-primary">Explore Menu <span>↗</span></a>
+            <a href="#how" class="btn btn-outline">How it works</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong>33+</strong><small>Food choices</small></div>
+            <i></i>
+            <div><strong>Fresh</strong><small>Made with care</small></div>
+            <i></i>
+            <div><strong>Easy</strong><small>Campus pickup</small></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <div class="hero-image-top">
+              <span>THE CAMPUS FAVOURITE</span>
+              <span class="hero-rating">★ 4.9</span>
+            </div>
+            <div class="hero-food-art">
+              <div class="food-circle circle-back"></div>
+              <div class="food-circle circle-front"></div>
+              <div class="hero-food-emoji">🥟</div>
+              <span class="floating-food food-one">🌶️</span>
+              <span class="floating-food food-two">✨</span>
+              <span class="floating-food food-three">🍃</span>
+            </div>
+            <div class="hero-image-bottom">
+              <div><small>THE ALL-TIME CLASSIC</small><h3>Hot & Crispy Samosa</h3></div>
+              <span>₹20 <small>/ piece</small></span>
+            </div>
+          </div>
+          <div class="floating-note note-one"><span>🔥</span><div><b>Freshly made</b><small>Every single day</small></div></div>
+          <div class="floating-note note-two"><span>💛</span><div><b>Made for you</b><small>Campus happiness</small></div></div>
+        </div>
+      </div>
+
+      <div class="hero-bottom-text">GOOD FOOD IS ALWAYS A GOOD IDEA</div>
+    </section>
+
+    <section class="ticker">
+      <div class="ticker-track">
+        <span>FRESHLY MADE</span><b>✳</b><span>BIG FLAVOURS</span><b>✳</b>
+        <span>HAPPY MOMENTS</span><b>✳</b><span>CAMPUS FAVOURITES</span><b>✳</b>
+        <span>FRESHLY MADE</span><b>✳</b><span>BIG FLAVOURS</span><b>✳</b>
+        <span>HAPPY MOMENTS</span><b>✳</b><span>CAMPUS FAVOURITES</span><b>✳</b>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="section-heading reveal">
+        <div>
+          <div class="eyebrow dark-eyebrow"><span></span> THE GOOD STUFF</div>
+          <h2>Explore our <em>menu.</em></h2>
+          <p>Something delicious for every craving, every mood.</p>
+        </div>
+        <div class="menu-side-note"><span>33</span><small>DELICIOUS<br>CHOICES</small></div>
+      </div>
+
+      <div class="menu-tools reveal">
+        <div class="search-box">
+          <span>⌕</span>
+          <input type="search" id="search" placeholder="Search your favourite food...">
+          <kbd>SEARCH</kbd>
+        </div>
+        <select id="sort" class="sort-select" aria-label="Sort menu">
+          <option value="featured">Sort: Featured</option>
+          <option value="low">Price: Low to high</option>
+          <option value="high">Price: High to low</option>
+          <option value="az">Name: A to Z</option>
+        </select>
+      </div>
+
+      <div class="category-row reveal" id="categories">
+        <button class="category active" data-cat="All"><span>✳</span> All Items</button>
+        <button class="category" data-cat="Breakfast"><span>🍳</span> Breakfast</button>
+        <button class="category" data-cat="Snacks"><span>🥟</span> Snacks</button>
+        <button class="category" data-cat="Meals"><span>🍛</span> Meals</button>
+        <button class="category" data-cat="Drinks"><span>🥤</span> Drinks</button>
+        <button class="category" data-cat="Desserts"><span>🍨</span> Desserts</button>
+        <button class="category" data-cat="Combos"><span>🍱</span> Combos</button>
+      </div>
+
+      <div class="menu-result-line">
+        <span id="itemCount">33 ITEMS TO MAKE YOUR DAY</span>
+        <span>PRICES IN INR <b>₹</b></span>
+      </div>
+
+      <div class="food-grid" id="foodGrid"></div>
+    </section>
+
+    <section class="special-section">
+      <div class="special-inner reveal">
+        <div class="special-copy">
+          <div class="eyebrow"><span></span> A LITTLE EXTRA HAPPINESS</div>
+          <h2>Big cravings?<br><em>Meet your combos.</em></h2>
+          <p>More of what you love, together. Pick a combo and make your break better.</p>
+          <a href="#menu" class="btn btn-light">Find your combo <span>↗</span></a>
+        </div>
+        <div class="special-art">
+          <div class="special-plate">🍱</div>
+          <span class="special-spark spark-a">✳</span>
+          <span class="special-spark spark-b">✦</span>
+          <span class="special-spark spark-c">✧</span>
+          <div class="special-sticker">GOOD<br>FOOD<br>CLUB</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section story-section" id="story">
+      <div class="story-grid">
+        <div class="story-visual reveal">
+          <div class="story-card">
+            <span class="story-top-label">A TASTE OF CAMPUS</span>
+            <div class="story-big-emoji">🥘</div>
+            <div class="story-stamp">MADE<br>WITH<br>LOVE</div>
+            <div class="story-bottom"><span>GOOD FOOD</span><span>GOOD TIMES</span></div>
+          </div>
+          <div class="story-deco">✳</div>
+        </div>
+        <div class="story-copy reveal">
+          <div class="eyebrow dark-eyebrow"><span></span> WHO WE ARE</div>
+          <h2>Small breaks.<br><em>Big happiness.</em></h2>
+          <p>
+            College life moves fast. Between lectures, assignments and deadlines,
+            everyone deserves a tasty break. 15 Min Samosa is a campus food
+            ordering concept built around simple menus, quick ordering and
+            familiar favourites.
+          </p>
+          <p>
+            From breakfast classics to evening snacks and full meals, we bring
+            your favourite canteen-style food together in one place.
+          </p>
+          <div class="story-points">
+            <div><span>01</span><b>Simple ordering</b></div>
+            <div><span>02</span><b>Familiar favourites</b></div>
+            <div><span>03</span><b>Easy pickup experience</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section-heading centered reveal">
+        <div class="eyebrow"><span></span> EASY AS ONE, TWO, THREE</div>
+        <h2>Your food journey,<br><em>made simple.</em></h2>
+        <p>Less waiting around. More time for the things you love.</p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card reveal">
+          <div class="step-number">01</div>
+          <div class="step-icon">🔎</div>
+          <h3>Pick your favourites</h3>
+          <p>Explore the menu and choose the food that makes your day.</p>
+          <span class="step-arrow">↗</span>
+        </article>
+        <article class="step-card reveal">
+          <div class="step-number">02</div>
+          <div class="step-icon">🛍️</div>
+          <h3>Place your order</h3>
+          <p>Add items to your bag, select a pickup slot and confirm.</p>
+          <span class="step-arrow">↗</span>
+        </article>
+        <article class="step-card reveal">
+          <div class="step-number">03</div>
+          <div class="step-icon">😋</div>
+          <h3>Pick up & enjoy</h3>
+          <p>Use your order token to check your order details.</p>
+          <span class="step-arrow">↗</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="offer-section">
+      <div class="offer-inner reveal">
+        <div class="offer-copy">
+          <span class="offer-label">A LITTLE TREAT FOR YOU</span>
+          <h2>Good food.<br><em>Better deals.</em></h2>
+          <p>Use a coupon at checkout and enjoy a little extra happiness.</p>
+        </div>
+        <div class="coupon-stack">
+          <div class="coupon"><div><small>USE CODE</small><b>CAMPUS10</b></div><strong>10% OFF</strong></div>
+          <div class="coupon"><div><small>USE CODE</small><b>SAMOOSA20</b></div><strong>20% OFF</strong></div>
+          <div class="coupon"><div><small>USE CODE</small><b>STUDENT15</b></div><strong>15% OFF</strong></div>
+          <p>*Minimum order conditions apply. One coupon per order.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section track-section" id="track">
+      <div class="track-card reveal">
+        <div class="track-copy">
+          <div class="eyebrow dark-eyebrow"><span></span> WHERE'S MY FOOD?</div>
+          <h2>Track your <em>order.</em></h2>
+          <p>Enter the order token you received after checkout.</p>
+          <form id="trackForm" class="track-form">
+            <input id="trackInput" type="text" placeholder="Example: SAM123456" required>
+            <button class="btn btn-primary" type="submit">Track Order ↗</button>
+          </form>
+          <div id="trackResult" class="track-result" aria-live="polite"></div>
+        </div>
+        <div class="track-illustration">
+          <div class="track-ring ring-one"></div>
+          <div class="track-ring ring-two"></div>
+          <div class="track-big-icon">🛵</div>
+          <span class="track-mini mini-one">🥟</span>
+          <span class="track-mini mini-two">📍</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="section-heading centered reveal">
+        <div class="eyebrow dark-eyebrow"><span></span> THE LITTLE DETAILS</div>
+        <h2>Got <em>questions?</em></h2>
+        <p>Here are a few things you might want to know.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>How do I place an order?<span>＋</span></summary>
+          <p>Browse the menu, add your favourites to the cart, enter your details and confirm checkout.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>How can I track my order?<span>＋</span></summary>
+          <p>After checkout, you receive an order token. Enter that token in the Track Order section.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Can I use a discount coupon?<span>＋</span></summary>
+          <p>Yes. Add a valid coupon code in the cart. Minimum order amounts apply.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Is online payment available?<span>＋</span></summary>
+          <p>This demonstration version does not process real payments. Payment is not collected on this website.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div class="closing-inner reveal">
+        <span>ONE LAST THING...</span>
+        <h2>Stay hungry.<br><em>Stay happy.</em></h2>
+        <a href="#menu" class="btn btn-light">Find something delicious ↗</a>
+        <div class="closing-doodle">🥟</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <a href="#home" class="brand footer-brand">
+        <span class="brand-icon">🥟</span>
+        <span class="brand-copy"><strong>15 MIN <em>SAMOSA</em></strong><small>THE CAMPUS FOOD CLUB</small></span>
+      </a>
+      <p>Made for campus cravings.<br>Built for happy breaks.</p>
+      <div class="footer-links"><a href="#menu">Menu</a><a href="#story">About</a><a href="#track">Track order</a></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 15 Min Samosa. Student project demonstration.</span>
+      <span>MADE WITH <b>♥</b> FOR FOOD LOVERS</span>
+    </div>
+  </footer>
+
+  <div class="shade" id="shade"></div>
+
+  <aside class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <div><small>YOUR ORDER</small><h2>Your bag <span>🛍</span></h2></div>
+      <button class="close-btn" id="cartClose" aria-label="Close cart">×</button>
+    </div>
+    <div class="cart-list" id="cartList"></div>
+    <div class="cart-footer">
+      <div class="coupon-box">
+        <label for="coupon">HAVE A COUPON?</label>
+        <div><input id="coupon" placeholder="Enter code"><button id="applyCoupon">APPLY</button></div>
+        <small id="couponMessage"></small>
+      </div>
+      <div class="bill-line"><span>Subtotal</span><b id="subtotal">₹0</b></div>
+      <div class="bill-line discount-line"><span>Discount</span><b id="discount">₹0</b></div>
+      <div class="bill-total"><span>Total</span><strong id="total">₹0</strong></div>
+      <button class="btn btn-primary checkout-btn" id="checkout" disabled>Continue to checkout ↗</button>
+      <p class="cart-note">Taxes and payment details are not collected in this demo.</p>
+    </div>
+  </aside>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card">
+      <button class="close-btn modal-close" id="modalClose">×</button>
+      <div class="modal-icon">🥟</div>
+      <div class="eyebrow dark-eyebrow"><span></span> ALMOST THERE</div>
+      <h2>Let's get your <em>order.</em></h2>
+      <p class="modal-intro">A few details and your order will be ready to confirm.</p>
+      <form id="checkoutForm">
+        <label for="customerName">Your name</label>
+        <input id="customerName" type="text" placeholder="Enter your name" minlength="2" maxlength="50" required>
+        <label for="customerPhone">Mobile number</label>
+        <input id="customerPhone" type="tel" inputmode="numeric" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required>
+        <label for="pickupSlot">Pickup time preference</label>
+        <select id="pickupSlot" required>
+          <option value="">Select a slot</option>
+          <option>As soon as possible</option>
+          <option>Within 15–30 minutes</option>
+          <option>Within 30–45 minutes</option>
+          <option>Within 45–60 minutes</option>
+        </select>
+        <label for="note">Special instructions (optional)</label>
+        <textarea id="note" maxlength="150" placeholder="Any special request?"></textarea>
+        <div class="modal-total"><span>Order total</span><strong id="modalTotal">₹0</strong></div>
+        <button class="btn btn-primary modal-submit" type="submit">Confirm demo order ↗</button>
+      </form>
+      <small class="demo-disclaimer">Demo only — no payment will be taken.</small>
+    </div>
+  </div>
+
+  <div class="modal" id="successModal">
+    <div class="modal-card success-card">
+      <div class="success-check">✓</div>
+      <div class="eyebrow dark-eyebrow"><span></span> ORDER SAVED</div>
+      <h2>That's a <em>wrap!</em></h2>
+      <p>Your demo order has been saved in this browser.</p>
+      <div class="token-box"><small>YOUR ORDER TOKEN</small><strong id="orderToken">SAM000000</strong></div>
+      <button class="btn btn-primary modal-submit" id="successDone">View order details ↗</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
 </body>
 </html>
